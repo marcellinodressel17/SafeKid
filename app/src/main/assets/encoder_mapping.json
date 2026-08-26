@@ -1,0 +1,34 @@
+{
+    "jenis_kelamin": {
+        "Laki-laki": 0,
+        "Perempuan": 1
+    },
+    "hari": {
+        "Weekday": 0,
+        "Weekend": 1
+    },
+    "durasi": {
+        "1-3 Jam": 0,
+        "3-5 Jam": 1,
+        "<1 Jam": 2,
+        ">5 Jam": 3
+    },
+    "Jenis_Konten": {
+        "Bahasa Kasar": 0,
+        "Challenge Berbahaya": 1,
+        "Edukasi": 2,
+        "Game Edukasi": 3,
+        "Game Kekerasan": 4,
+        "Hiburan Anak": 5,
+        "Kekerasan Visual": 6,
+        "Konten Seksual": 7,
+        "Musik Positif": 8
+    },
+    "platform": {
+        "Game Online": 0,
+        "Instagram": 1,
+        "TikTok": 2,
+        "Website": 3,
+        "YouTube": 4
+    }
+}

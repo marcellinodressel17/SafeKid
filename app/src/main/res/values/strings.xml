@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">SafeKid</string>
+    <string name="about_description">SafeKid membantu mendeteksi konten yang mungkin berbahaya untuk anak dengan model machine learning.</string>
+    <!-- res/values/strings.xml -->
+    <string name="tips_and_tricks">Tips &amp; Trik</string>
+</resources>

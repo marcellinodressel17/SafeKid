@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF9F2"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvJudulPrediksi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="🔍 Prediksi Risiko Digital Anak"
+            android:textColor="#333333"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <!-- ========================== -->
+        <!-- INPUT FORM -->
+        <!-- ========================== -->
+
+        <EditText
+            android:id="@+id/inputUsia"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Usia anak"
+            android:inputType="number"
+            android:paddingHorizontal="16dp" />
+
+        <EditText
+            android:id="@+id/inputDailyUsage"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Durasi penggunaan HP per hari (jam)"
+            android:inputType="numberDecimal"
+            android:paddingHorizontal="16dp" />
+
+        <EditText
+            android:id="@+id/inputSleepHours"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Durasi tidur per hari (jam)"
+            android:inputType="numberDecimal"
+            android:paddingHorizontal="16dp" />
+
+        <EditText
+            android:id="@+id/inputScreenBeforeBed"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Screen time sebelum tidur (jam)"
+            android:inputType="numberDecimal"
+            android:paddingHorizontal="16dp" />
+
+        <EditText
+            android:id="@+id/inputPhoneChecks"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Jumlah cek HP per hari"
+            android:inputType="number"
+            android:paddingHorizontal="16dp" />
+
+        <EditText
+            android:id="@+id/inputSocialMedia"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Waktu sosial media (jam)"
+            android:inputType="numberDecimal"
+            android:paddingHorizontal="16dp" />
+
+        <EditText
+            android:id="@+id/inputGaming"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Waktu gaming (jam)"
+            android:inputType="numberDecimal"
+            android:paddingHorizontal="16dp" />
+
+        <EditText
+            android:id="@+id/inputEducation"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rounded_input"
+            android:hint="Waktu edukasi digital (jam)"
+            android:inputType="numberDecimal"
+            android:paddingHorizontal="16dp" />
+
+        <Button
+            android:id="@+id/btnPrediksi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/orange_soft"
+            android:text="Prediksi Risiko"
+            android:textColor="@android:color/black"
+            android:textStyle="bold" />
+
+        <!-- ========================== -->
+        <!-- HASIL PREDIKSI -->
+        <!-- ========================== -->
+
+        <LinearLayout
+            android:id="@+id/layoutHasil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvHasilPrediksi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvConfidence"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvDataset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/tvCatatanRisiko"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+
+        <!-- ========================== -->
+        <!-- CONFIDENCE & METRIKS MODEL -->
+        <!-- ========================== -->
+
+        <LinearLayout
+            android:id="@+id/layoutConfidence"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvDatasetConfidence"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp" />
+
+            <ProgressBar
+                android:id="@+id/progressConfidence"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:max="100" />
+
+            <TextView
+                android:id="@+id/tvConfidenceValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="4dp"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

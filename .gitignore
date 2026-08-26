@@ -1,0 +1,59 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+release/
+
+# Gradle files
+.gradle/
+build/
+app/build/
+
+# Local configuration file (contains SDK path, etc.)
+local.properties
+
+# Log Files
+*.log
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Kotlin
+.kotlin/
+
+# Keystore files (NEVER commit signing keys)
+*.jks
+*.keystore
+
+# Google Services / Firebase - CONTAINS SECRET API KEYS, DO NOT COMMIT
+app/google-services.json
+google-services.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NDK
+obj/
+
+# VS Code
+.vscode/

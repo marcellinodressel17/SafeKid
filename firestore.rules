@@ -1,0 +1,184 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(userPath(request.auth.uid))
+        && get(userPath(request.auth.uid)).data.role == "admin";
+    }
+
+    function activeModelConfigPath() {
+      return /databases/$(database)/documents/app_config/active_model;
+    }
+
+    function modelPath(modelId) {
+      return /databases/$(database)/documents/model_training/$(modelId);
+    }
+
+    function isActiveReadyModel(modelId) {
+      return isSignedIn()
+        && exists(activeModelConfigPath())
+        && get(activeModelConfigPath()).data.modelId == modelId
+        && exists(modelPath(modelId))
+        && get(modelPath(modelId)).data.status == "ready";
+    }
+
+    // ================= USERS =================
+    match /users/{userId} {
+
+      // Registrasi aplikasi hanya membuat akun parent untuk UID sendiri.
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role == "parent";
+
+      // Pengguna membaca profil sendiri; Admin dapat membaca semua profil.
+      allow get: if isSignedIn()
+        && (
+          request.auth.uid == userId
+          || isAdmin()
+        );
+
+      // Query/list seluruh user hanya untuk Admin.
+      allow list: if isAdmin();
+
+      // Parent dapat memperbarui profil sendiri, tetapi tidak dapat
+      // mengubah UID dan role. Admin dapat memperbarui profil apa pun.
+      allow update: if isSignedIn()
+        && (
+          isAdmin()
+          || (
+            request.auth.uid == userId
+            && request.resource.data.uid == resource.data.uid
+            && request.resource.data.role == resource.data.role
+          )
+        );
+
+      // Hanya Admin yang dapat menghapus profil.
+      allow delete: if isAdmin();
+    }
+
+    // ================= PREDICTIONS =================
+    match /predictions/{predictionId} {
+
+      // Parent hanya dapat membuat prediksi miliknya sendiri.
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.id == predictionId;
+
+      // Parent membaca prediksi miliknya; Admin membaca seluruh prediksi.
+      // Query parent harus tetap memakai whereEqualTo("ownerUid", uid).
+      allow read: if isSignedIn()
+        && (
+          resource.data.ownerUid == request.auth.uid
+          || isAdmin()
+        );
+
+      // Saat update, ownerUid dan ID tidak boleh diubah.
+      allow update: if isSignedIn()
+        && (
+          isAdmin()
+          || (
+            resource.data.ownerUid == request.auth.uid
+            && request.resource.data.ownerUid == resource.data.ownerUid
+            && request.resource.data.id == resource.data.id
+          )
+        );
+
+      // Parent menghapus miliknya; Admin dapat menghapus semua.
+      allow delete: if isSignedIn()
+        && (
+          resource.data.ownerUid == request.auth.uid
+          || isAdmin()
+        );
+    }
+
+    // ================= MODEL TRAINING =================
+    match /model_training/{modelId} {
+
+      // Admin dapat membaca seluruh riwayat model.
+      // Parent hanya dapat mengambil metadata model yang sedang aktif dan ready.
+      allow get: if isAdmin() || isActiveReadyModel(modelId);
+      allow list: if isAdmin();
+
+      // Tahap awal publikasi model oleh Admin.
+      allow create: if isAdmin()
+        && request.resource.data.id == modelId
+        && request.resource.data.modelId == modelId
+        && request.resource.data.trainedBy == request.auth.uid
+        && request.resource.data.status == "uploading"
+        && request.resource.data.chunkCount > 0
+        && request.resource.data.sha256 is string;
+
+      // Sesudah seluruh chunk selesai diunggah, aplikasi hanya boleh
+      // mengubah status uploading -> ready dan menambahkan readyAt.
+      allow update: if isAdmin()
+        && resource.data.trainedBy == request.auth.uid
+        && resource.data.status == "uploading"
+        && request.resource.data.status == "ready"
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(["status", "readyAt"]);
+
+      // Penghapusan model dari aplikasi klien dinonaktifkan agar model aktif
+      // dan subcollection chunk tidak menjadi yatim. Lakukan cleanup melalui
+      // Firebase Console/Admin SDK/Cloud Function yang juga menghapus chunks.
+      allow delete: if false;
+
+      // ---------- MODEL CHUNKS ----------
+      match /model_chunks/{chunkId} {
+
+        // Admin dapat membaca semua chunk. Parent hanya dapat membaca chunk
+        // dari model aktif yang sudah berstatus ready.
+        allow read: if isAdmin() || isActiveReadyModel(modelId);
+
+        // Hanya Admin yang dapat mengunggah atau memperbaiki chunk model.
+        allow create, update: if isAdmin()
+          && request.resource.data.index is int
+          && request.resource.data.index >= 0
+          && request.resource.data.byteCount is int
+          && request.resource.data.byteCount > 0
+          && request.resource.data.byteCount <= 614400
+          && request.resource.data.payload is bytes;
+
+        allow delete: if false;
+      }
+    }
+
+    // ================= ACTIVE MODEL CONFIG =================
+    match /app_config/{configId} {
+
+      // Aplikasi user hanya membutuhkan dokumen app_config/active_model.
+      allow get: if isSignedIn() && configId == "active_model";
+      allow list: if false;
+
+      // Admin menetapkan model aktif. getAfter() memastikan model tersebut
+      // sudah menjadi ready di dalam batch write yang sama.
+      allow create, update: if isAdmin()
+        && configId == "active_model"
+        && request.resource.data.keys()
+          .hasOnly(["modelId", "updatedAt"])
+        && request.resource.data.keys()
+          .hasAll(["modelId", "updatedAt"])
+        && request.resource.data.modelId is string
+        && getAfter(modelPath(request.resource.data.modelId)).data.status
+          == "ready";
+
+      allow delete: if false;
+    }
+
+    // Semua collection/path lain ditolak.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

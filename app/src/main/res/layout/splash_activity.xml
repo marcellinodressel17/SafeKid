@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF9F2">
+
+    <!-- 🔹 Logo JPEG / Gambar Utama -->
+    <ImageView
+    android:id="@+id/ivLogo"
+    android:layout_width="220dp"
+    android:layout_height="220dp"
+    android:layout_centerInParent="true"
+    android:src="@drawable/logo_safekid1"
+    android:scaleType="centerCrop"
+    android:adjustViewBounds="true"
+    android:contentDescription="Logo SafeKid"
+    android:alpha="1" />
+
+    <!-- 🔹 Nama Aplikasi -->
+    <TextView
+        android:id="@+id/tvAppName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SafeKid"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_below="@id/ivLogo"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="16dp"
+        android:alpha="1" />
+
+</RelativeLayout>

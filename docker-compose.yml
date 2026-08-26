@@ -1,0 +1,11 @@
+services:
+  safekid-build:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: safekid_build
+    volumes:
+      # Hasil build (APK) akan muncul di folder ./output di komputer host
+      - ./output:/app/app/build/outputs
+    # Perintah default: build APK debug
+    command: ["./gradlew", "assembleDebug", "--stacktrace"]
