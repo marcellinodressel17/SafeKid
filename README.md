@@ -1,11 +1,10 @@
 # SafeKid
 
-Aplikasi Android untuk [isi deskripsi singkat aplikasi kamu di sini].
+Safe Kid adalah aplikasi mobile yang menggunakan algoritma Random Forest untuk memprediksi kecenderungan anak terpapar konten berbahaya di dunia digital. Aplikasi ini membantu orang tua memahami tingkat risiko paparan konten berbahaya sehingga dapat melakukan tindakan pencegahan sejak dini.
 
 ## Teknologi
 - Kotlin
 - Firebase Authentication & Firestore
-- Retrofit
 - MPAndroidChart
 
 ## Setup Firebase (Wajib sebelum build)
